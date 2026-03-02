@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Newsbot Galey Israel | עורך מהדורות חדשות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/Front/styles.css?v=2" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Newsbot Galey Israel</h1>
+    <p class="source">הנתונים נשאבים מ: <a href="https://mivzakim.net/" target="_blank" rel="noopener">מבזקים.נט</a></p>
+  </header>
+
+  <div class="container">
+    <div class="content-row">
+      <div class="main-content">
+        <div class="board-column">
+          <div class="card card-button">
+            <button class="btn" id="submit" onclick="createEdition()">צור מהדורה</button>
+          </div>
+
+          <div class="card result-card" id="resultCard" style="display:none">
+            <div class="result-header">
+              <h2>המהדורה המוכנה</h2>
+              <div>
+                <span class="status" id="status"></span>
+                <button class="btn btn-secondary" id="copyBtn" onclick="copyResult()" style="margin-right:0.5rem">העתק ללוח</button>
+              </div>
+            </div>
+            <div class="result-box result-box-content" id="result"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <a href="/docs">תיעוד API</a> · Newsbot Galey Israel
+  </footer>
+
+  <script>
+    async function createEdition() {
+      const submit = document.getElementById('submit');
+      const resultCard = document.getElementById('resultCard');
+      const result = document.getElementById('result');
+      const status = document.getElementById('status');
+
+      submit.disabled = true;
+      resultCard.style.display = 'block';
+      result.textContent = '';
+      status.textContent = 'שואב ועובד...';
+      status.className = 'status loading';
+
+      try {
+        const res = await fetch('/api/create-edition', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'שגיאה');
+        window._lastEditionPlain = data.edition;
+        result.innerHTML = formatEditionForDisplay(data.edition);
+        status.textContent = 'מוכן';
+        status.className = 'status success';
+      } catch (e) {
+        window._lastEditionPlain = '';
+        result.textContent = e.message || 'אירעה שגיאה.';
+        status.textContent = 'שגיאה';
+        status.className = 'status error';
+      }
+      submit.disabled = false;
+    }
+    function formatEditionForDisplay(text) {
+      const escape = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      const urlRe = /(https?:\/\/[^\s]+)/g;
+      const lines = text.split('\n');
+      const out = lines.map(line => {
+        let safe = escape(line);
+        safe = safe.replace(urlRe, (m) => {
+          const url = m.replace(/&amp;/g, '&').replace(/[.,;:!?)\]]+$/, '');
+          const attr = url.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+          return '<a href="' + attr + '" class="edition-link" target="_blank" rel="noopener">' + url + '</a>';
+        });
+        if (line.trimStart().startsWith('מקור:')) return '<span class="edition-source">' + safe + '</span>';
+        return safe;
+      });
+      return out.join('<br>\n');
+    }
+    function copyResult() {
+      const text = window._lastEditionPlain || document.getElementById('result').innerText || '';
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'הועתק!';
+        setTimeout(() => btn.textContent = 'העתק ללוח', 2000);
+      });
+    }
+  </script>
+</body>
+</html>

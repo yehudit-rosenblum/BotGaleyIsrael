@@ -1,0 +1,226 @@
+// Newsbot Galey Israel - עיצוב ממשק
+// לקמפל ל-CSS: npx sass styles.scss styles.css (מתוך תיקיית Front)
+$bg: #0f1117;
+$card: #1a1e28;
+$text: #e6edf3;
+$text-muted: #8b949e;
+$border: #30363d;
+$btn: #21262d;
+$btn-hover: #30363d;
+$btn-text: #e6edf3;
+$success: #3fb950;
+$error: #f85149;
+$link: #58a6ff;
+$radius: 8px;
+
+// חלון המהדורה – לבן לקריאה נוחה
+$result-bg: #ffffff;
+$result-text: #1f2937;
+$result-border: #e5e7eb;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Heebo', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: $bg;
+  color: $text;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+header {
+  padding: 2rem 0 0;
+  text-align: center;
+  border-bottom: 1px solid $border;
+
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .source {
+    margin-top: 0.35rem;
+    margin-bottom: 0.15rem;
+    font-size: 0.95rem;
+    color: $text-muted;
+
+    a {
+      color: $link;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem 2rem 1.5rem;
+}
+
+.content-row {
+  margin-top: 0.25rem;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.board-column {
+  width: 100%;
+
+  .card-button {
+    display: flex;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    padding: 0.75rem 0;
+    margin-bottom: 0;
+
+    .btn {
+      padding: 0.6rem 2rem;
+      font-size: 1rem;
+      width: auto;
+      min-width: 180px;
+    }
+  }
+}
+
+.card {
+  background: $card;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid $border;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: $btn;
+  color: $btn-text;
+  width: 100%;
+
+  &:hover {
+    background: $btn-hover;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.btn-secondary {
+    background: $border;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    width: auto;
+  }
+}
+
+.result-card {
+  width: 100%;
+  padding: 0.5rem 1rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: $text-muted;
+  }
+}
+
+.result-box {
+  background: $result-bg;
+  color: $result-text;
+  border: 1px solid $result-border;
+  border-radius: 6px;
+  padding: 1.75rem;
+  white-space: pre-wrap;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  min-height: 75vh;
+  max-height: 80vh;
+  overflow-y: auto;
+  direction: rtl;
+  text-align: right;
+
+  &.result-box-content {
+    white-space: normal;
+  }
+
+  .edition-link {
+    color: #2563eb;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+
+  .edition-source {
+    display: block;
+    font-size: 0.85em;
+    color: #2563eb;
+    margin-top: 0.25em;
+  }
+}
+
+.status {
+  font-size: 0.85rem;
+  color: $text-muted;
+
+  &.success {
+    color: $success;
+  }
+
+  &.error {
+    color: $error;
+  }
+
+  &.loading {
+    color: $link;
+  }
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: $text-muted;
+  font-size: 0.85rem;
+
+  a {
+    color: $link;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

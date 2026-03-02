@@ -1,0 +1,25 @@
+# סביבה ומפתחות – לא להעלות
+.env
+.env.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# מערכת
+.DS_Store
+Thumbs.db
+commit_msg.txt
